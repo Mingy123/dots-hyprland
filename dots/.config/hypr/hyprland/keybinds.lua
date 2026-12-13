@@ -9,7 +9,9 @@ local hyprScripts = "$HOME/.config/hypr/hyprland/scripts"
 local qsIpcCall = "qs -c $qsConfig ipc call"
 local qsIsAlive = qsIpcCall .. " TEST_ALIVE"
 
-hl.bind("SUPER + P", hl.dsp.global("quickshell:searchToggle"), { description = "Shell: Toggle search" })
+local searchToggle = hl.dsp.exec_cmd(qsIpcCall .. " search toggle || pkill fuzzel || fuzzel")
+hl.bind("SUPER + P", searchToggle, { description = "Shell: Toggle search" })
+--hl.bind("SUPER + P", hl.dsp.global("quickshell:searchToggle"), { description = "Shell: Toggle search" })
 
 hl.bind("SUPER_L", hl.dsp.global("quickshell:workspaceNumber"), { ignore_mods = true, transparent = true })
 hl.bind("SUPER_R", hl.dsp.global("quickshell:workspaceNumber"), { ignore_mods = true, transparent = true })

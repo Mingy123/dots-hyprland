@@ -188,3 +188,6 @@ hl.window_rule({ match = { float = false, workspace = "f[1]s[false]" }, rounding
 hl.workspace_rule({ workspace = "1", monitor = "DP-1", default = true })
 hl.workspace_rule({ workspace = "11", monitor = "DP-2", default = true })
 hl.workspace_rule({ workspace = "21", monitor = "HDMI-A-1", default = true })
+
+hl.window_rule({ match = { fullscreen_state_client = 2 }, opacity = "1.0 override 1.0 override 1.0 override" })
+hl.window_rule({ match = { workspace = "w[tv1]s[false]" }, opacity = "1.0 override 1.0 override 1.0 override" })
